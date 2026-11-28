@@ -6,7 +6,8 @@ import sys
 
 TPL = sys.argv[1] if len(sys.argv) > 1 else "src/painel.template.html"
 DADOS = sys.argv[2] if len(sys.argv) > 2 else "data/painel.json"
-OUT = sys.argv[3] if len(sys.argv) > 3 else "dist/index.html"
+BACK = sys.argv[3] if len(sys.argv) > 3 else "data/backtest.json"
+OUT = sys.argv[4] if len(sys.argv) > 4 else "dist/index.html"
 
 tpl = io.open(TPL, encoding="utf-8").read()
 if "__DADOS__" not in tpl:
@@ -21,8 +22,15 @@ meta = json.loads(bruto)["meta"]
 if "</script" in bruto.lower():
     sys.exit("ERRO: os dados contem '</script' e quebrariam a pagina")
 
+back = json.load(io.open(BACK, encoding="utf-8"))
+back.pop("grade", None)
+back = json.dumps(back, ensure_ascii=False, separators=(",", ":"))
+if "</script" in back.lower():
+    sys.exit("ERRO: o backtest contem '</script' e quebraria a pagina")
+
 os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
-io.open(OUT, "w", encoding="utf-8", newline="\n").write(tpl.replace("__DADOS__", bruto))
+io.open(OUT, "w", encoding="utf-8", newline="\n").write(
+    tpl.replace("__DADOS__", bruto).replace("__BACKTEST__", back))
 
 print(f"OK {OUT} {os.path.getsize(OUT) // 1024} KB "
       f"| serie ate {meta['mes_max']:02d}/{meta['ano_max']} "

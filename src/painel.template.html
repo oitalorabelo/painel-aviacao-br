@@ -1,3 +1,7 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demanda e Oferta no Céu Brasileiro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -430,17 +434,61 @@ ASK_voado      = min(ASK_disponível, RPK_dem ÷ ocupação do mês‑base)</div
         air transport</i>, jun. 2026 (25,4% em 2025; 31,4% projetado para 2026) · ABEAR, estimativa citada
         pelo <i>Correio Braziliense</i> em abr. 2026 (≈ 45% após as altas do QAV) · PINDYCK, R.; RUBINFELD, D.
         <i>Microeconomia</i> (MIC5: Cournot e Bertrand).</p>
-      <p><b>Elasticidade‑renda estimada pelo grupo.</b> Regressão do crescimento anual do RPK doméstico
-        (esta base da ANAC) contra o crescimento do PIB real (IBGE, SIDRA 6784), 2001–2025 sem 2020–2023:
-        ε_renda = 1,68 (IC 95%: 1,04 a 2,32; erro‑padrão de Newey‑West). Em nível, a mesma regressão dá
-        3,3, porque a queda real de 66% do yield entre 2002 e 2018 (ANAC) entra como se fosse renda.
-        Validação retroativa: partindo de out/2014–set/2015 com o PIB observado, o simulador erra no
-        máximo 3% no RPK de 2016 a 2019.</p>
-      <p><b>Limites.</b> O painel não mede preço: a elasticidade‑preço é hipótese da literatura (EAV2), e a
-        elasticidade‑renda estimada pelo grupo não controla a tarifa ano a ano. O HHI nacional não é o mercado relevante de um caso antitruste, que é a rota, e o
+      <p><b>Elasticidades estimadas pelo grupo.</b> Duas vias independentes chegam ao mesmo lugar na
+        renda. Regressão do crescimento anual do RPK doméstico contra o do PIB real (IBGE, SIDRA 6784),
+        2001–2025 sem 2020–2023: ε_renda = 1,68 (IC 95%: 1,04 a 2,32; erro‑padrão de Newey‑West).
+        Calibração por erro de projeção, descrita em “Validação retroativa”, com a série de tarifas da
+        ANAC controlando o preço: ε_renda = 1,60 e ε_preço = −0,55. A elasticidade‑preço calibrada no
+        mercado brasileiro é quase metade, em módulo, da que a literatura internacional sugere.</p>
+      <p><b>Limites.</b> A tarifa da ANAC cobre uma fatia decrescente dos passageiros (61% em 2011,
+        34% em 2025), então parte da inelasticidade estimada pode ser composição da amostra, e não
+        comportamento do consumidor. O HHI nacional não é o mercado relevante de um caso antitruste, que é a rota, e o
         Cournot tende a superestimar margens — leia a fusão pela comparação antes × depois e pela
         eficiência de equilíbrio, não pelo nível do preço. Passageiros = RPK ÷ etapa média do mesmo mês
         no período‑base. O último mês observado pode ser preliminar.</p>
+    </details>
+  </section>
+
+  <section class="block" id="validacao" aria-labelledby="val-h">
+    <h2 id="val-h">Validação retroativa</h2>
+    <p class="note">O simulador projetando o passado. Para cada ano‑origem, a projeção parte dos 12
+      meses daquele ano e recebe o PIB e a tarifa real que de fato se realizaram; compara‑se então com
+      o RPK observado 1 a 5 anos depois. O que se testa é a estrutura do modelo, não a capacidade de
+      prever a economia. São 13 origens, de 2011 a 2025.</p>
+
+    <div class="kpis" id="val-kpis"></div>
+
+    <div class="duo">
+      <div>
+        <p class="note"><b>Erro por horizonte</b>, em períodos sem ruptura. A barra clara é a projeção
+          ingênua de que o tráfego não muda — o piso que qualquer modelo precisa superar.</p>
+        <div class="chart" id="c-val"></div>
+      </div>
+      <div>
+        <p class="note"><b>Quando a capacidade aperta.</b> Ano em que a demanda passa a exceder a
+          oferta disponível, por crescimento do PIB e da oferta, com as elasticidades calibradas.</p>
+        <div class="seg sm" id="val-teto" role="group" aria-label="Teto de ocupação"></div>
+        <div class="tablewrap"><table id="tb-val-cen">
+          <thead><tr><th>PIB \ ASK</th></tr></thead><tbody></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <details>
+      <summary>Como a validação é feita, e o que ela não prova</summary>
+      <p><b>Calibrar e medir no mesmo lugar não mede nada.</b> Escolher as elasticidades que minimizam
+        o erro e depois reportar esse erro como acurácia é circular — o modelo já viu a resposta. Por
+        isso o número em destaque vem de validação cruzada: para cada origem, as elasticidades são
+        calibradas com as <i>outras</i> origens e aplicadas à que ficou de fora.</p>
+      <p><b>A série de tarifas começa em 2011.</b> A base da ANAC registra tarifas desde 2002, mas a
+        densidade salta de 4.649 registros mensais em 2009 para 98.132 em 2010 e 260.921 em 2011. A
+        descontinuidade é de registro, não de mercado, e o período anterior foi descartado. Mesmo
+        depois disso a cobertura cai de 61% em 2011 para 34% em 2025, então a série vale como índice
+        de preço, não como medida do yield efetivo.</p>
+      <p><b>Em rupturas, o modelo perde para o ingênuo.</b> Incluindo as origens cujo horizonte cruza
+        a pandemia, nenhuma variante supera a projeção de tráfego constante, e calibrar sobre esse
+        período empurra as elasticidades para o limite inferior da grade. É o domínio de validade do
+        instrumento: variações marginais de renda e preço, não choques estruturais.</p>
     </details>
   </section>
 
@@ -475,10 +523,12 @@ ASK_voado      = min(ASK_disponível, RPK_dem ÷ ocupação do mês‑base)</div
 </div>
 
 <script id="dados" type="application/json">__DADOS__</script>
+<script id="backtest" type="application/json">__BACKTEST__</script>
 <script>
 (function(){
 "use strict";
 const D = JSON.parse(document.getElementById("dados").textContent);
+const BT = JSON.parse(document.getElementById("backtest").textContent);
 const MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 const nf = (n,d=0)=>Number(n).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -959,9 +1009,10 @@ const PARAMS = [
          [1.0,"1,00 · mercado maduro — Holloway (2008), estágios 3–4"]]},
   {id:"tar", g:"dem", lab:"Tendência real da tarifa", min:-4, max:4, step:0.5, def:0,
    fmt:v=>sg(v,1)+"% a.a.", hint:"Movimento ao longo da curva (yield)."},
-  {id:"ep",  g:"pre", lab:"Elasticidade‑preço", min:-2, max:-0.3, step:0.01, def:-1.0,
+  {id:"ep",  g:"pre", lab:"Elasticidade‑preço", min:-2, max:-0.3, step:0.01, def:-0.55,
    fmt:v=>sg(v,2), hint:"Também define o poder de mercado da fusão.",
-   opts:[[-0.5,"−0,50 · benchmark agregado, limite inelástico (EAV2, slide 28)"],
+   opts:[[-0.55,"−0,55 · calibrada pelo grupo — menor erro de projeção, ANAC 2011–2025"],
+         [-0.5,"−0,50 · benchmark agregado, limite inelástico (EAV2, slide 28)"],
          [-0.75,"−0,75 · benchmark agregado, ponto médio (EAV2, slide 28)"],
          [-1.0,"−1,00 · benchmark agregado, limite elástico (EAV2, slide 28)"],
          [-0.7,"−0,70 · curta distância, negócios — Gillen et al. (2004)"],
@@ -1501,10 +1552,109 @@ function simRender(){
 }
 
 /* ---------------- render ---------------- */
+/* ================= validação retroativa ================= */
+const VAL_TETOS = Object.keys(BT.cenarios || {});
+const valState = {teto: VAL_TETOS.includes("lfm88") ? "lfm88" : VAL_TETOS[0]};
+
+function valKpis(){
+  const sp = BT.modelos_sem_pandemia, cal = BT.calibracao.sem_pandemia;
+  const loo = sp.validado_loo, nai = sp.naive, ajuste = sp.ajuste_in_sample;
+  const org = BT.meta.origens;
+  const cards = [
+    {lab:"Erro do modelo", v:nf(loo.mape*100,1), u:"%",
+     d:`validação cruzada · ${loo.n} projeções`},
+    {lab:"Erro da projeção ingênua", v:nf(nai.mape*100,1), u:"%",
+     d:`tráfego congelado · o piso a superar`},
+    {lab:"Ganho sobre o ingênuo", v:nf((1-loo.mape/nai.mape)*100,0), u:"%",
+     d:`ajuste sem validar daria ${nf(ajuste.mape*100,1)}%`},
+    {lab:"Elasticidade‑renda", v:nf(cal.ey,2), u:"",
+     d:`regressão do grupo: 1,68`},
+    {lab:"Elasticidade‑preço", v:sg(cal.ep,2), u:"",
+     d:`literatura internacional: −1,00`},
+  ];
+  document.getElementById("val-kpis").innerHTML = cards.map(c=>`<div class="kpi"><div class="lab">${c.lab}</div>
+    <div class="val mono">${c.v}<small>${c.u}</small></div><div class="delta">${c.d}</div></div>`).join("");
+}
+
+function gVal(){
+  const host = document.getElementById("c-val");
+  host.querySelectorAll("svg").forEach(e=>e.remove());
+  const sp = BT.modelos_sem_pandemia;
+  const mod = sp.validado_loo, nai = sp.naive;
+  if(!mod || !nai) return;
+  const hs = BT.meta.horizontes.filter(h=>mod.h[h] && nai.h[h]);
+  if(!hs.length) return;
+
+  const W = host.clientWidth || 420, H = 240, padL = 38, padR = 10, padT = 12, padB = 40;
+  const vals = hs.flatMap(h=>[mod.h[h].mape, nai.h[h].mape]);
+  const top = Math.max(0.02, Math.ceil(Math.max(...vals)*120)/100);
+  const bw = (W-padL-padR)/hs.length;
+  const y = v => padT + (H-padT-padB)*(1-v/top);
+  const svg = svgEl("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"img",
+    "aria-label":"Erro médio de projeção por horizonte, modelo validado contra projeção ingênua"});
+  const TS = css("--ink-3");
+
+  for(const t of ticks(0,top,4)){
+    svg.appendChild(svgEl("line",{x1:padL,x2:W-padR,y1:y(t),y2:y(t),stroke:css("--ink-3"),
+      "stroke-width":1,opacity:.18}));
+    svg.appendChild(txt(padL-6,y(t)+4,nf(t*100,0)+"%",{"text-anchor":"end","font-size":10.5,fill:TS,class:"mono"}));
+  }
+  hs.forEach((h,i)=>{
+    const x0 = padL + i*bw, g = bw*0.18, w = (bw-2*g)/2;
+    [[nai.h[h].mape, css("--ink-3"), .35],[mod.h[h].mape, css("--s4"), 1]].forEach(([v,cor,op],k)=>{
+      svg.appendChild(svgEl("rect",{x:x0+g+k*w, y:y(v), width:w-2, height:Math.max(0,y(0)-y(v)),
+        fill:cor, "fill-opacity":op}));
+      svg.appendChild(txt(x0+g+k*w+(w-2)/2, y(v)-4, nf(v*100,1),
+        {"text-anchor":"middle","font-size":10,fill:TS,class:"mono"}));
+    });
+    svg.appendChild(txt(x0+bw/2, H-22, h+(h>1?" anos":" ano"),
+      {"text-anchor":"middle","font-size":10.5,fill:TS,class:"mono"}));
+  });
+  svg.appendChild(txt(padL, H-5, "■ ingênuo", {"font-size":10,fill:TS,class:"mono","fill-opacity":.55}));
+  svg.appendChild(txt(padL+68, H-5, "■ modelo validado", {"font-size":10,fill:css("--s4"),class:"mono"}));
+  host.appendChild(svg);
+}
+
+function valCen(){
+  const linhas = (BT.cenarios || {})[valState.teto] || [];
+  const tb = document.getElementById("tb-val-cen");
+  if(!linhas.length){ tb.innerHTML = ""; return; }
+  const asks = [...new Set(linhas.map(c=>c.ask))].sort((a,b)=>a-b);
+  const pibs = [...new Set(linhas.map(c=>c.pib))].sort((a,b)=>a-b);
+  tb.querySelector("thead").innerHTML = "<tr><th>PIB \\ oferta</th>"
+    + asks.map(a=>`<th>${sg(a,1)}% a.a.</th>`).join("") + "</tr>";
+  tb.querySelector("tbody").innerHTML = pibs.map(p=>{
+    const cels = asks.map(a=>{
+      const c = linhas.find(x=>x.pib===p && x.ask===a);
+      if(!c || !c.saturacao) return `<td class="num">—</td>`;
+      return `<td class="num"><b>${c.saturacao}</b><small> ${nf(c.spill_acum,1)} bi</small></td>`;
+    }).join("");
+    return `<tr><th scope="row">${sg(p,1)}%</th>${cels}</tr>`;
+  }).join("");
+}
+
+function valRender(){
+  valKpis(); gVal(); valCen();
+}
+
+if(VAL_TETOS.length){
+  const el = document.getElementById("val-teto");
+  el.innerHTML = VAL_TETOS.map(k=>{
+    const t = (BT.cenarios[k][0] || {}).lfm;
+    return `<button type="button" data-v="${k}" aria-pressed="${k===valState.teto}">teto ${nf(t,1)}%</button>`;
+  }).join("");
+  el.addEventListener("click",ev=>{
+    const b = ev.target.closest("button[data-v]"); if(!b) return;
+    valState.teto = b.dataset.v;
+    [...el.children].forEach(x=>x.setAttribute("aria-pressed", String(x===b)));
+    valCen();
+  });
+}
+
 function render(){
   const rot = st.nat==="INT" ? "mercado internacional" : "mercado doméstico";
   document.querySelectorAll(".mkt").forEach(e=>e.textContent=rot);
-  kpis(); gSerie(); gShare(); gHHI(); gAero(); tabelas(); simRender();
+  kpis(); gSerie(); gShare(); gHHI(); gAero(); tabelas(); simRender(); valRender();
 }
 document.getElementById("hdr-ano").textContent = D.meta.ano_max;
 document.getElementById("hdr-ate").textContent = MES[D.meta.mes_max-1]+"/"+D.meta.ano_max;
